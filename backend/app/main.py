@@ -2,11 +2,14 @@
 
 from fastapi import FastAPI
 
+from app.api.conditions import router as conditions_router
+
 app = FastAPI(
     title="WarmShift API",
     description="Weather-aware shift planning API for the WarmShift prototype.",
     version="1.0.0",
 )
+app.include_router(conditions_router)
 
 
 @app.get("/health", tags=["health"])
