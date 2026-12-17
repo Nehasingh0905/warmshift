@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WarmShift FastAPI backend on AWS Lambda and API Gateway HTTP API.
+
+Parameters:
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Description: Exact frontend origins allowed to call this API, separated by commas.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+    MemorySize: 512
+    Environment:
+      Variables:
+        WARM_SHIFT_ALLOWED_ORIGINS: !Join [",", !Ref AllowedOrigins]
+
+Resources:
+  WarmShiftHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowHeaders:
+          - content-type
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        MaxAge: 600
+
+  WarmShiftApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: WarmShiftLogGroup
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-api"
+      CodeUri: backend/
+      Handler: app.handler.handler
+      Architectures:
+        - x86_64
+      Policies:
+        - AWSLambdaBasicExecutionRole
+      Events:
+        RootRoute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmShiftHttpApi
+            Path: /
+            Method: ANY
+        ApiRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmShiftHttpApi
+            Path: /{proxy+}
+            Method: ANY
+
+  WarmShiftLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-api"
+      RetentionInDays: 14
+
+Outputs:
+  ApiUrl:
+    Description: WarmShift API Gateway base URL.
+    Value: !Sub "https://${WarmShiftHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"

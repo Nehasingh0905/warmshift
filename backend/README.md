@@ -49,3 +49,17 @@ From the `backend/` directory:
 ```
 
 Tests use mocked upstream responses and do not require network access.
+
+## AWS deployment preparation
+
+The root `template.yaml` defines one Python 3.12 Lambda function, an API Gateway HTTP API, exact allowed frontend origins, and a 14-day CloudWatch log retention period. The Lambda adapter is `app.handler.handler`.
+
+After installing and configuring AWS CLI, AWS SAM CLI, and Docker, from the repository root:
+
+```bash
+sam validate --lint
+sam build --use-container
+sam deploy --guided
+```
+
+During guided deployment, choose an explicit AWS region and supply the deployed frontend origin (for example, `https://your-frontend.example`). Review the CloudFormation change set before confirming. These commands create AWS resources and may incur charges. No AWS resources have been created by preparing this template.

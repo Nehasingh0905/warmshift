@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, patch
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.handler import handler
 
 
 class ApiContractTests(unittest.TestCase):
@@ -36,6 +37,31 @@ class ApiContractTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers["access-control-allow-origin"], "http://127.0.0.1:5173")
+
+    def test_lambda_handler_adapts_api_gateway_health_request(self):
+        event = {
+            "version": "2.0",
+            "routeKey": "GET /health",
+            "rawPath": "/health",
+            "rawQueryString": "",
+            "headers": {"host": "example.execute-api.test"},
+            "requestContext": {
+                "accountId": "123456789012",
+                "apiId": "testapi",
+                "domainName": "example.execute-api.test",
+                "domainPrefix": "example",
+                "http": {"method": "GET", "path": "/health", "protocol": "HTTP/1.1", "sourceIp": "127.0.0.1", "userAgent": "unit-test"},
+                "requestId": "test-request",
+                "routeKey": "GET /health",
+                "stage": "$default",
+                "time": "17/Dec/2026:00:00:00 +0000",
+                "timeEpoch": 1797465600000,
+            },
+            "isBase64Encoded": False,
+        }
+        result = handler(event, None)
+        self.assertEqual(result["statusCode"], 200)
+        self.assertIn('"application":"WarmShift API"', result["body"])
 
     def test_conditions_validates_coordinates_without_calling_provider(self):
         with patch("app.api.conditions.fetch_hourly_weather", new=AsyncMock()) as fetch:
