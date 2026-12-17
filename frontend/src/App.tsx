@@ -1,122 +1,14 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+type Place = { name: string; region: string; temperature: number; condition: string; icon: string; wind: number; humidity: number; uv: number; air: number; score: number; hours: { time: string; temp: number; icon: string; rain: number; wind: number }[] }
+const places: Place[] = [
+  { name: 'Mumbai', region: 'Maharashtra, India', temperature: 29, condition: 'Partly cloudy', icon: '⛅', wind: 14, humidity: 68, uv: 5, air: 42, score: 82, hours: [{time:'9 AM',temp:27,icon:'☀️',rain:0,wind:10},{time:'10 AM',temp:28,icon:'🌤️',rain:0,wind:12},{time:'11 AM',temp:29,icon:'⛅',rain:5,wind:14},{time:'12 PM',temp:30,icon:'⛅',rain:10,wind:16},{time:'1 PM',temp:30,icon:'🌦️',rain:25,wind:18},{time:'2 PM',temp:29,icon:'🌦️',rain:35,wind:19},{time:'3 PM',temp:28,icon:'⛅',rain:10,wind:15}] },
+  { name: 'Pune', region: 'Maharashtra, India', temperature: 27, condition: 'Mostly sunny', icon: '🌤️', wind: 11, humidity: 54, uv: 6, air: 35, score: 88, hours: [{time:'9 AM',temp:25,icon:'☀️',rain:0,wind:8},{time:'10 AM',temp:26,icon:'☀️',rain:0,wind:9},{time:'11 AM',temp:27,icon:'🌤️',rain:0,wind:11},{time:'12 PM',temp:29,icon:'🌤️',rain:0,wind:13},{time:'1 PM',temp:30,icon:'⛅',rain:5,wind:14},{time:'2 PM',temp:29,icon:'⛅',rain:10,wind:13},{time:'3 PM',temp:28,icon:'🌤️',rain:0,wind:11}] },
+  { name: 'Bengaluru', region: 'Karnataka, India', temperature: 24, condition: 'Light showers', icon: '🌦️', wind: 9, humidity: 76, uv: 3, air: 31, score: 71, hours: [{time:'9 AM',temp:22,icon:'☁️',rain:10,wind:7},{time:'10 AM',temp:23,icon:'🌤️',rain:5,wind:8},{time:'11 AM',temp:24,icon:'🌦️',rain:30,wind:9},{time:'12 PM',temp:25,icon:'🌦️',rain:40,wind:10},{time:'1 PM',temp:24,icon:'🌧️',rain:55,wind:12},{time:'2 PM',temp:24,icon:'🌦️',rain:35,wind:11},{time:'3 PM',temp:23,icon:'☁️',rain:15,wind:9}] },
+]
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  const [place, setPlace] = useState(places[0]); const [day, setDay] = useState('Today'); const [start, setStart] = useState('09:00'); const [end, setEnd] = useState('15:00')
+  return <div className="shell"><aside className="sidebar"><a className="brand" href="#top"><span className="mark">w</span>Warm<span>Shift</span></a><small className="nav-label">WORKSPACE</small><a className="nav active" href="#top">▦　 Overview</a><a className="nav" href="#planner">▤　 Shift planner</a><a className="nav" href="#locations">⌖　 Locations <b>3</b></a><div className="side-bottom"><div className="help">ⓘ　<strong>Need a hand?</strong><small>How WarmShift works</small></div><div className="user"><i>NS</i><span><strong>Neha Singh</strong><small>Personal workspace</small></span></div></div></aside><main id="top"><header><span>Workspace　/　<strong>Overview</strong></span><span className="sample">● Sample data　　♧　 NS</span></header><div className="content"><div className="welcome"><div><small>✳　YOUR DAY, AT A GLANCE</small><h1>Plan a better shift.</h1><p>See the weather picture before you head outdoors.</p></div><div className="date">▦　 <b>Wednesday, 17 December</b><small>{place.name}, India · Local time</small></div></div><section className="panel" id="planner"><div className="sect-head"><div><small>SHIFT PLANNER</small><h2>Set up your shift</h2></div><span>01　 Planning details</span></div><div className="form"><label>LOCATION<select value={place.name} onChange={e=>setPlace(places.find(p=>p.name===e.target.value)??places[0])}>{places.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label>DAY<select value={day} onChange={e=>setDay(e.target.value)}><option>Today</option><option>Tomorrow</option><option>Friday, 19 Dec</option></select></label><label>SHIFT HOURS<div className="times"><input aria-label="Shift starts" type="time" value={start} onChange={e=>setStart(e.target.value)}/> to <input aria-label="Shift ends" type="time" value={end} onChange={e=>setEnd(e.target.value)}/></div></label><button onClick={()=>document.getElementById('forecast')?.scrollIntoView({behavior:'smooth'})}>View forecast　→</button></div></section><section id="forecast" className="forecast"><div className="sect-head"><div><small>WEATHER OVERVIEW</small><h2>Conditions in {place.name}</h2></div><button className="link" onClick={()=>setPlace(places[(places.indexOf(place)+1)%places.length])}>Compare locations　→</button></div><article className="weather"><div className="weather-top"><div><small>{place.name} · {place.region}</small><div className="current"><span>{place.icon}</span><strong>{place.temperature}°</strong><p>{place.condition}<small>Feels like {place.temperature-1}°</small></p></div></div><div className="stats"><div>≋　Wind <b>{place.wind} km/h</b></div><div>◌　Humidity <b>{place.humidity}%</b></div><div>☼　UV index <b>{place.uv} · Moderate</b></div><div>⌁　Air quality <b>{place.air} · Good</b></div></div><div className="score">✳　<strong>{place.score}</strong><small>Comfortable window<br/>Based on your shift</small></div></div><div className="hours-head"><b>Hourly forecast</b><span>{day} · {start.slice(0,5)} – {end.slice(0,5)}</span></div><div className="hours">{place.hours.map(h=><div key={h.time}><small>{h.time}</small><span>{h.icon}</span><b>{h.temp}°</b><small>◦ {h.rain}%</small><small>≋ {h.wind} km/h</small></div>)}</div></article></section><section className="insights"><div className="sect-head"><div><small>PLAN WITH CONTEXT</small><h2>What to keep in mind</h2></div><span>ⓘ Informational only</span></div><div className="cards"><article>☼　<b>Midday sun</b><p>UV is moderate around noon. Consider shade breaks during brighter hours.</p></article><article>◒　<b>A chance of showers</b><p>Rain chances rise after 1 PM. Plan for changing conditions.</p></article><article>≋　<b>A light breeze</b><p>Wind stays gentle through most of your selected shift window.</p></article></div></section><footer>WarmShift · Weather-aware shift planning <span>Illustrative sample data. Follow local guidance and official alerts.</span></footer></div></main></div>
 }
-
 export default App
