@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from app.api.conditions import router as conditions_router
+from app.api.shifts import router as shifts_router
 
 app = FastAPI(
     title="WarmShift API",
@@ -10,6 +11,7 @@ app = FastAPI(
     version="1.0.0",
 )
 app.include_router(conditions_router)
+app.include_router(shifts_router)
 
 
 @app.get("/health", tags=["health"])
